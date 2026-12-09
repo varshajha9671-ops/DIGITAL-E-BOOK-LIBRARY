@@ -35,8 +35,7 @@ export default async function Library({ searchParams }: { searchParams: SP }) {
   if (sp.sort === 'popular') {
     const { data: pop } = await sb.rpc('popular_books', { p_days: 365, p_limit: 200 });
     const rank = new Map((pop || []).map((p: any, i: number) => [p.book_id, i]));
-    books = books.filter((b: any) => rank.has(b.id)).sort((a: any, b: any) => rank.get(a.id)! - rank.get(b.id)!);
-  }
+   books = books.filter((b: any) => rank.has(b.id))}
 
   return (
     <div className="grid md:grid-cols-[240px_1fr] gap-8">
