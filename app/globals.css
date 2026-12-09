@@ -1,0 +1,93 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { --ink:23 32 58; --paper:244 246 248; --card:255 255 255; --line:219 224 233; --accent:14 107 107; --gold:166 110 0; }
+.dark { --ink:232 235 244; --paper:15 20 36; --card:23 30 52; --line:44 54 84; --accent:79 195 184; --gold:230 184 74; }
+html { scroll-behavior: smooth; }
+body { @apply bg-paper text-ink font-ui antialiased; line-height: 1.6; }
+:focus-visible { outline: 3px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 4px; }
+.skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; z-index:100; @apply bg-card px-3 py-2 rounded; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-semibold border border-transparent transition-colors; }
+.btn-primary { @apply bg-accent text-paper hover:opacity-90; }
+.btn-ghost { @apply border-line hover:bg-line/40; }
+.input { @apply w-full rounded-lg border border-line bg-card px-3 py-2; }
+.label { @apply block text-sm font-semibold mb-1; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}html, body {
+  background: linear-gradient(rgba(0,0,0,0.20), rgba(0,0,0,0.20)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=2000&auto=format&fit=crop') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+main {
+  background: transparent !important;
+}/* Library Theme - Blue ko Golden/Brown me badlo */
+
+/* Saare Blue Boxes / Dropdown / Search Box */
+input, select, textarea {
+  background-color: rgba(42, 30, 18, 0.85) !important; /* Dark Brown */
+  color: #F5EAD9 !important; /* Cream Text */
+  border: 1px solid #C9A86A !important; /* Golden Border */
+  border-radius: 10px !important;
+}
+
+/* Jab click karo toh Golden glow aaye */
+input:focus, select:focus {
+  border-color: #FFD98A !important;
+  outline: none !important;
+  box-shadow: 0 0 10px rgba(201, 168, 106, 0.6) !important;
+}
+
+/* Saare Labels - Language, Category, etc. */
+label {
+  color: #FFD98A !important; /* Halka Golden */
+  font-weight: 600 !important;
+}
+
+/* Book ke neeche wala Blue Card */
+.bg-blue-600, .bg-blue-500, .bg-blue-700 {
+  background-color: rgba(42, 30, 18, 0.92) !important;
+  border: 1px solid #C9A86A !important;
+}
+
+/* All Books wala Heading */
+h1, h2 {
+  color: #FFF3D6 !important;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+/* Chote Tags - Hindi, Education */
+span {
+  border-color: #C9A86A !important;
+  color: #FFD98A !important;
+}/* BOOK CARD KA BLUE HATAO - FINAL FIX */
+
+/* Book ke neeche wali poori blue patti */
+div[class*="bg-blue"], div[class*="bg-indigo"], div[class*="bg-slate"] {
+  background-color: rgba(43, 29, 18, 0.95) !important;
+  background: rgba(43, 29, 18, 0.95) !important;
+  border-top: 1px solid #C9A86A !important;
+}
+
+/* Left side ke saare blue Filter Boxes */
+aside div, aside select, aside input {
+  background-color: rgba(43, 29, 18, 0.90) !important;
+  border: 1px solid #C9A86A !important;
+  color: #FFF3D6 !important;
+}
+
+/* Book ka Title - THE LAST PAGE... */
+div[class*="bg-blue"] h3, 
+div[class*="bg-blue"] p, 
+div[class*="bg-blue"] h2 {
+  color: #FFF3D6 !important;
+}
+
+/* Chota Tag - Hindi, Education */
+div[class*="bg-blue"] span {
+  background-color: transparent !important;
+  color: #FFD98A !important;
+  border: 1px solid #C9A86A !important;
+}
