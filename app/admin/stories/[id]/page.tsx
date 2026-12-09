@@ -69,7 +69,7 @@ export default async function Editor({ params }: { params: { id: string } }) {
   const { sb } = await getAdmin();
   const { data: book } = await sb.from('books').select('id,status,book_translations(title,slug,language),stories(id)').eq('id', params.id).eq('kind', 'story').maybeSingle();
   if (!book) notFound();
-  const storyId = book.stories?.id ?? book.stories?.[0]?.id;
+ const storyId = (book as any).stories?.id ?? (book as any).stories?.[0]?.id ?? null;
   const { data: chapters } = await sb.from('chapters').select('*, chapter_translations(*)').eq('story_id', storyId).order('position');
   const tr = (c: any, l: string) => c.chapter_translations.find((t: any) => t.language === l);
   const first = book.book_translations[0];
