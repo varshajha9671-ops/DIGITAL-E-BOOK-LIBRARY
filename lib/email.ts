@@ -10,7 +10,7 @@ export async function emailOptedInReaders(subject: string, text: string) {
   const emails: string[] = [];
   for (let page = 1; want.size && page < 50; page++) {
     const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 1000 }); if (error || !data.users.length) break;
-    data.users.forEach((u) => { if (want.has(u.id) && u.email && u.email_confirmed_at) emails.push(u.email); });
+    data.users.forEach((u: any) => { if (want.has(u.id) && u.email && u.email_confirmed_at) emails.push(u.email); });
     if (data.users.length < 1000) break;
   }
   const site = process.env.NEXT_PUBLIC_SITE_URL || ''; let sent = 0;
