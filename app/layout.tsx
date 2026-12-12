@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: { default: SITE, template: `%s | ${SITE}` },
   description: 'Read Hindi and English stories and books online, free, without downloading.',
   openGraph: { siteName: SITE, type: 'website' },
+  verification: {
+    google: "yo1KmYnAaYy6bPw0DUEZH5Oz569FxJLbNe6dvGcLBKg",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
